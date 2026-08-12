@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Science Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        space: {
+                            dark: '#0B0E2D',
+                            blue: '#1A2456',
+                            purple: '#3B2E6D',
+                            pink: '#7A288A',
+                            accent: '#FFD700'
+                        }
+                    },
+                    fontFamily: {
+                        cosmic: ['Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+            }
+            .glow {
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            }
+            .star {
+                position: absolute;
+                background-color: white;
+                border-radius: 50%;
+                animation: twinkle 2s infinite alternate;
+            }
+            @keyframes twinkle {
+                from { opacity: 0.3; }
+                to { opacity: 1; }
+            }
+            .planet-hover {
+                transition: transform 0.5s ease;
+            }
+            .planet-hover:hover {
+                transform: scale(1.05) rotate(5deg);
+            }
+            .float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+                100% { transform: translateY(0px); }
+            }
+            .fade-in {
+                animation: fadeIn 0.8s ease-out forwards;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="font-cosmic bg-space-dark text-gray-100 min-h-screen relative overflow-x-hidden">
+    <!-- Starfield Background -->
+    <div id="stars" class="fixed inset-0 z-0 opacity-70"></div>
+
+    <!-- Page Content -->
+    <div class="relative z-10">
+        <!-- Header -->
+        <header class="py-6 px-4 md:px-8 bg-space-blue/50 backdrop-blur-sm border-b border-space-purple/30">
+            <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fa fa-globe text-space-accent text-3xl mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold text-white">
+                        <span class="text-space-accent">Cosmic</span> Explorer
+                    </h1>
+                </div>
+                <nav>
+                    <ul class="flex space-x-6">
+                        <li><a href="#home" class="hover:text-space-accent transition-colors"><i class="fa fa-home mr-1"></i> Home</a></li>
+                        <li><a href="#knowledge" class="hover:text-space-accent transition-colors"><i class="fa fa-book mr-1"></i> Knowledge</a></li>
+                        <li><a href="#qa" class="hover:text-space-accent transition-colors"><i class="fa fa-comments mr-1"></i> Q&A</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="relative py-16 md:py-24 px-4 bg-gradient-to-b from-space-dark to-space-blue overflow-hidden">
+                <div class="container mx-auto text-center relative z-10">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6 text-white text-shadow">
+                        Explore the <span class="text-space-accent">Universe</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-10 text-gray-200">
+                        From tiny planets to vast galaxies, from the mystery of black holes to the origin of everything — journey through the cosmos.
+                    </p>
+                    <a href="#qa" class="inline-block bg-space-purple hover:bg-space-pink text-white px-8 py-3 rounded-full text-lg font-medium transition-all transform hover:scale-105 glow">
+                        <i class="fa fa-question-circle mr-2"></i>Start Exploring
+                    </a>
+                </div>
+
+                <!-- Decorative Planets -->
+                <div class="absolute top-1/4 left-10 w-20 h-20 rounded-full bg-space-accent/30 float hidden md:block"></div>
+                <div class="absolute bottom-1/3 right-20 w-32 h-32 rounded-full bg-space-blue/50 float hidden md:block" style="animation-delay: 2s;"></div>
+                <div class="absolute top-2/3 left-1/4 w-16 h-16 rounded-full bg-space-pink/40 float hidden md:block" style="animation-delay: 4s;"></div>
+            </section>
+
+            <!-- Knowledge Base -->
+            <section id="knowledge" class="py-16 px-4 bg-space-dark">
+                <div class="container mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">
+                        <i class="fa fa-star text-space-accent mr-2"></i>Cosmic Knowledge Base
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Planets Card -->
+                        <div class="bg-space-blue/30 backdrop-blur-sm rounded-xl p-6 border border-space-purple/20 hover:border-space-accent/50 transition-all planet-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-space-accent/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-circle-o text-space-accent text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">Planets</h3>
+                            </div>
+                            <ul class="space-y-3 text-gray-200" id="planets-list">
+                                <li class="flex items-start">
+                                    <i class="fa fa-spinner fa-spin text-space-accent mt-1 mr-2"></i>
+                                    <span>Loading...</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Stars Card -->
+                        <div class="bg-space-blue/30 backdrop-blur-sm rounded-xl p-6 border border-space-purple/20 hover:border-space-accent/50 transition-all planet-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-space-accent/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-sun-o text-space-accent text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">Stars</h3>
+                            </div>
+                            <ul class="space-y-3 text-gray-200" id="stars-list">
+                                <li class="flex items-start">
+                                    <i class="fa fa-spinner fa-spin text-space-accent mt-1 mr-2"></i>
+                                    <span>Loading...</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Galaxies Card -->
+                        <div class="bg-space-blue/30 backdrop-blur-sm rounded-xl p-6 border border-space-purple/20 hover:border-space-accent/50 transition-all planet-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-space-accent/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-globe text-space-accent text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">Galaxies</h3>
+                            </div>
+                            <ul class="space-y-3 text-gray-200" id="galaxies-list">
+                                <li class="flex items-start">
+                                    <i class="fa fa-spinner fa-spin text-space-accent mt-1 mr-2"></i>
+                                    <span>Loading...</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Black Holes Card -->
+                        <div class="bg-space-blue/30 backdrop-blur-sm rounded-xl p-6 border border-space-purple/20 hover:border-space-accent/50 transition-all planet-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-space-accent/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-moon-o text-space-accent text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">Black Holes</h3>
+                            </div>
+                            <ul class="space-y-3 text-gray-200" id="blackholes-list">
+                                <li class="flex items-start">
+                                    <i class="fa fa-spinner fa-spin text-space-accent mt-1 mr-2"></i>
+                                    <span>Loading...</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Cosmology Card -->
+                        <div class="bg-space-blue/30 backdrop-blur-sm rounded-xl p-6 border border-space-purple/20 hover:border-space-accent/50 transition-all planet-hover md:col-span-2 lg:col-span-1">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-space-accent/20 flex items-center justify-center mr-4">
+                                    <i class="fa fa-expand text-space-accent text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">Cosmology</h3>
+                            </div>
+                            <ul class="space-y-3 text-gray-200" id="cosmology-list">
+                                <li class="flex items-start">
+                                    <i class="fa fa-spinner fa-spin text-space-accent mt-1 mr-2"></i>
+                                    <span>Loading...</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q&A Section -->
+            <section id="qa" class="py-16 px-4 bg-gradient-to-b from-space-blue to-space-dark relative">
+                <div class="container mx-auto max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">
+                        <i class="fa fa-comments text-space-accent mr-2"></i>Cosmic Q&A
+                    </h2>
+
+                    <div class="bg-space-dark/70 backdrop-blur-sm rounded-xl p-6 md:p-8 border border-space-purple/30">
+                        <!-- Question Input -->
+                        <div class="mb-6">
+                            <label for="user-question" class="block text-lg font-medium mb-2">
+                                Ask a question about the universe:
+                            </label>
+                            <textarea
+                                id="user-question"
+                                rows="3"
+                                class="w-full bg-space-blue/40 border border-space-purple/50 rounded-lg p-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-space-accent/50 resize-none"
+                                placeholder="e.g. What is a black hole? How big is the universe? Why do stars twinkle?..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="mb-8 text-center">
+                            <button
+                                id="submit-question"
+                                class="bg-space-purple hover:bg-space-pink text-white px-8 py-3 rounded-full text-lg font-medium transition-all transform hover:scale-105 glow flex items-center justify-center mx-auto"
+                            >
+                                <i class="fa fa-paper-plane mr-2"></i>Get Answer
+                            </button>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loading-indicator" class="hidden text-center py-6">
+                            <i class="fa fa-spinner fa-spin text-space-accent text-3xl mb-2"></i>
+                            <p class="text-gray-300">Thinking, please wait...</p>
+                        </div>
+
+                        <!-- Error Message -->
+                        <div id="error-message" class="hidden bg-red-900/30 border border-red-500/50 rounded-lg p-4 mb-6">
+                            <div class="flex items-start">
+                                <i class="fa fa-exclamation-circle text-red-400 mt-1 mr-3 text-xl"></i>
+                                <p id="error-text" class="text-red-300"></p>
+                            </div>
+                        </div>
+
+                        <!-- Answer Area -->
+                        <div id="answer-container" class="hidden">
+                            <h3 class="text-xl font-bold mb-4 text-space-accent">
+                                <i class="fa fa-lightbulb-o mr-2"></i>Answer
+                            </h3>
+                            <div id="answer-content" class="bg-space-blue/20 rounded-lg p-6 text-gray-100 leading-relaxed fade-in">
+                                <!-- Answer will appear here -->
+                            </div>
+
+                            <!-- New Question Button -->
+                            <div class="mt-6 text-center">
+                                <button
+                                    id="new-question"
+                                    class="bg-space-dark hover:bg-space-blue text-white px-6 py-2 rounded-full text-sm font-medium transition-all"
+                                >
+                                    <i class="fa fa-refresh mr-1"></i>Ask Another Question
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-8 px-4 bg-space-dark border-t border-space-purple/30">
+            <div class="container mx-auto text-center">
+                <p class="mb-4 text-gray-400">Cosmic Explorer &copy; 2025</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-space-accent transition-colors">
+                        <i class="fa fa-book text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-space-accent transition-colors">
+                        <i class="fa fa-question-circle text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-space-accent transition-colors">
+                        <i class="fa fa-star text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Create random starfield background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 1;
+                const delay = Math.random() * 5;
+
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Load cosmic knowledge from backend
+        function loadCosmicKnowledge() {
+            fetch('/api/cosmic-knowledge')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch knowledge');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    populateKnowledgeList('planets-list', data.knowledge.Planets);
+                    populateKnowledgeList('stars-list', data.knowledge.Stars);
+                    populateKnowledgeList('galaxies-list', data.knowledge.Galaxies);
+                    populateKnowledgeList('blackholes-list', data.knowledge['Black Holes']);
+                    populateKnowledgeList('cosmology-list', data.knowledge.Cosmology);
+                })
+                .catch(error => {
+                    console.error('Failed to load knowledge:', error);
+                    document.querySelectorAll('[id$="-list"]').forEach(list => {
+                        list.innerHTML = `<li class="text-red-400">Failed to load. Please refresh.</li>`;
+                    });
+                });
+        }
+
+        // Populate knowledge list
+        function populateKnowledgeList(elementId, items) {
+            const listElement = document.getElementById(elementId);
+            if (!listElement) return;
+
+            listElement.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const listItem = document.createElement('li');
+                listItem.className = 'flex items-start fade-in';
+                listItem.style.animationDelay = `${index * 0.1}s`;
+                listItem.innerHTML = `
+                    <i class="fa fa-angle-right text-space-accent mt-1 mr-2"></i>
+                    <span>${item}</span>
+                `;
+                listElement.appendChild(listItem);
+            });
+        }
+
+        // Handle question submission
+        function setupQuestionHandling() {
+            const submitButton = document.getElementById('submit-question');
+            const userQuestion = document.getElementById('user-question');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const answerContainer = document.getElementById('answer-container');
+            const answerContent = document.getElementById('answer-content');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const newQuestionButton = document.getElementById('new-question');
+
+            submitButton.addEventListener('click', () => {
+                const question = userQuestion.value.trim();
+                if (!question) {
+                    alert('Please enter a question');
+                    return;
+                }
+
+                loadingIndicator.classList.remove('hidden');
+                answerContainer.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+
+                fetch('/api/ask-universe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ user_input: question })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(err => {
+                            throw new Error(err.error || 'Failed to get answer');
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    loadingIndicator.classList.add('hidden');
+                    answerContent.innerHTML = formatAnswer(data.answer);
+                    answerContainer.classList.remove('hidden');
+                })
+                .catch(error => {
+                    loadingIndicator.classList.add('hidden');
+                    errorText.textContent = error.message;
+                    errorMessage.classList.remove('hidden');
+                });
+            });
+
+            newQuestionButton.addEventListener('click', () => {
+                userQuestion.value = '';
+                answerContainer.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                userQuestion.focus();
+            });
+
+            userQuestion.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    submitButton.click();
+                }
+            });
+        }
+
+        // Format answer text
+        function formatAnswer(text) {
+            return text
+                .replace(/\n\n+/g, '</p><p class="mt-4">')
+                .replace(/\n/g, '<br>')
+                .replace(/^(.*)$/, '<p>$1</p>');
+        }
+
+        // Smooth scroll for navigation
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize everything on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            loadCosmicKnowledge();
+            setupQuestionHandling();
+            setupSmoothScroll();
+        });
+    </script>
+</body>
+</html>
